@@ -1,4 +1,5 @@
 import SEO from '../components/SEO'
+import { pageMeta } from '../pageMeta'
 import './Terms.css'
 
 const sections = [
@@ -59,11 +60,7 @@ const sections = [
 export default function Terms() {
   return (
     <div className="terms-page">
-      <SEO
-        title="Terms & Conditions"
-        path="/terms"
-        description="Arc Edge Construction terms and conditions - quotations, payments, warranties, and dispute resolution according to South African construction standards."
-      />
+      <SEO {...pageMeta.terms} />
 
       <section className="terms-hero">
         <div className="terms-hero-glow"></div>

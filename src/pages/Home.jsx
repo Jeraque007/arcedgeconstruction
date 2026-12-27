@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import SEO from '../components/SEO'
+import { pageMeta } from '../pageMeta'
 import NfcCard from '../components/NfcCard'
 import QuoteForm from '../components/QuoteForm'
 import { Link } from 'react-router-dom'
@@ -20,10 +21,7 @@ export default function Home() {
 
   return (
     <div className="home">
-      <SEO
-        path="/"
-        description="Arc Edge Construction - Professional roofing, solar, plumbing, electrical, painting and construction services in Benoni & Gauteng."
-      />
+      <SEO {...pageMeta.home} />
 
       <section className="hero">
         <div className="hero-bg-glow"></div>

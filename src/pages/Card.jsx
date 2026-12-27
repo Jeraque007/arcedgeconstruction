@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import SEO from '../components/SEO'
+import { pageMeta } from '../pageMeta'
 import './Card.css'
 
 export default function Card() {
@@ -9,7 +10,7 @@ export default function Card() {
 
   return (
     <div className="card-page">
-      <SEO title="Digital Card" path="/card" description="ArcEdge Construction - Save our contact details" />
+      <SEO {...pageMeta.card} />
 
       <div className="card-container">
         <div className="card-image-wrap">

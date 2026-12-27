@@ -33,17 +33,21 @@ export default function ReviewForm({ onSubmitted }) {
       <input
         type="text"
         placeholder="Your name"
+        aria-label="Your name"
+        disabled={status === 'submitting'}
         value={name}
         onChange={(e) => setName(e.target.value)}
         required
       />
-      <select value={rating} onChange={(e) => setRating(Number(e.target.value))}>
+      <select aria-label="Rating" disabled={status === 'submitting'} value={rating} onChange={(e) => setRating(Number(e.target.value))}>
         {[5, 4, 3, 2, 1].map((r) => (
           <option key={r} value={r}>{r} Star{r !== 1 ? 's' : ''}</option>
         ))}
       </select>
       <textarea
         placeholder="Your review..."
+        aria-label="Your review"
+        disabled={status === 'submitting'}
         value={message}
         onChange={(e) => setMessage(e.target.value)}
         required

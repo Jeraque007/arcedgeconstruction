@@ -1,4 +1,5 @@
 import SEO from '../components/SEO'
+import { pageMeta } from '../pageMeta'
 import './Services.css'
 
 const services = [
@@ -62,11 +63,7 @@ const services = [
 export default function Services() {
   return (
     <div className="services-page">
-      <SEO
-        title="Services"
-        path="/services"
-        description="Arc Edge Construction offers roofing, solar, plumbing, electrical, painting, flooring, and maintenance services in Benoni & Gauteng."
-      />
+      <SEO {...pageMeta.services} />
 
       <section className="services-hero">
         <div className="services-hero-glow"></div>

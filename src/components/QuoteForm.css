@@ -264,6 +264,7 @@ fieldset.quote-field {
 }
 
 .quote-success h2 {
+  outline: none;
   font-family: var(--font-heading);
   font-size: 20px;
   margin: 0 0 16px;

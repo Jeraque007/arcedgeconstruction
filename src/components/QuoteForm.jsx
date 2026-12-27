@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Modal from './Modal'
 import './QuoteForm.css'
 
@@ -27,6 +27,12 @@ export default function QuoteForm({ onClose }) {
   const [quoteNumber, setQuoteNumber] = useState('')
   const [confirmationSent, setConfirmationSent] = useState(true)
   const [errorMsg, setErrorMsg] = useState('')
+
+  const successHeading = useRef(null)
+
+  useEffect(() => {
+    if (status === 'success') successHeading.current?.focus()
+  }, [status])
 
   const handleChange = (e) => {
     const { name, value } = e.target
@@ -80,7 +86,7 @@ export default function QuoteForm({ onClose }) {
           <button className="quote-close" onClick={onClose} aria-label="Close">&times;</button>
           <div className="quote-success">
             <div className="quote-success-icon">&#10003;</div>
-            <h2>Quote Request Sent!</h2>
+            <h2 ref={successHeading} tabIndex={-1}>Quote Request Sent!</h2>
             <div className="quote-ref">
               <span className="quote-ref-label">Reference Number</span>
               <span className="quote-ref-number">{quoteNumber}</span>
