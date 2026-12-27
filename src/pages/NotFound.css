@@ -1,0 +1,22 @@
+.not-found {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 120px 24px;
+  text-align: center;
+}
+
+.not-found h1 {
+  font-size: clamp(28px, 5vw, 44px);
+  margin: 0 0 16px;
+}
+
+.not-found p {
+  margin: 0 0 32px;
+}
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+}

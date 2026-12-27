@@ -1,0 +1,19 @@
+BEGIN:VCARD
+VERSION:3.0
+N:;Pieter;;;
+FN:Pieter - ArcEdge Construction
+ORG:ArcEdge Construction
+TITLE:Director
+TEL;TYPE=CELL,VOICE:+27829660061
+EMAIL;TYPE=WORK:quote@arcedgeconstruction.co.za
+URL;TYPE=WORK:https://www.arcedgeconstruction.co.za
+URL;TYPE=pref:https://www.arcedgeconstruction.co.za/card
+ADR;TYPE=WORK:;;Benoni;Gauteng;;South Africa
+NOTE:ArcEdge Construction - Professional roofing, solar, plumbing, electrical, painting & maintenance. Benoni & Gauteng.
+X-SOCIALPROFILE;TYPE=facebook:https://www.facebook.com/arcedgeconstruction
+X-SOCIALPROFILE;TYPE=whatsapp:https://wa.me/27829660061
+X-SOCIALPROFILE;TYPE=google:https://g.page/arcedgeconstruction
+URL;TYPE=Facebook:https://www.facebook.com/arcedgeconstruction
+URL;TYPE=WhatsApp:https://wa.me/27829660061
+URL;TYPE=Google Business:https://g.page/arcedgeconstruction
+END:VCARD

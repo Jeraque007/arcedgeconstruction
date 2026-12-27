@@ -1,0 +1,34 @@
+.review-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 500px;
+}
+
+.review-form input,
+.review-form select,
+.review-form textarea {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: var(--sans);
+}
+
+.review-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.form-msg {
+  font-size: 14px;
+  margin: 0;
+}
+
+.form-msg.success {
+  color: #16a34a;
+}
+
+.form-msg.error {
+  color: #dc2626;
+}

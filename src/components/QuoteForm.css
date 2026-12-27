@@ -1,0 +1,320 @@
+/* Quote Overlay */
+.quote-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 24px;
+  animation: fadeIn 0.3s ease;
+  overflow-y: auto;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.quote-modal {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 107, 43, 0.3);
+  border-radius: 20px;
+  padding: 36px;
+  box-shadow:
+    0 0 20px rgba(255, 107, 43, 0.15),
+    0 0 60px rgba(123, 47, 247, 0.08),
+    0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.quote-modal-form {
+  max-width: 580px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.quote-close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 28px;
+  cursor: pointer;
+  transition: color 0.3s;
+  line-height: 1;
+  z-index: 10;
+}
+
+.quote-close:hover {
+  color: var(--orange);
+  text-shadow: 0 0 8px rgba(255, 107, 43, 0.5);
+}
+
+/* Header */
+.quote-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.quote-header h2 {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  margin: 0 0 8px;
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 10px rgba(255, 107, 43, 0.3));
+}
+
+.quote-header p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Form */
+.quote-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.quote-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.quote-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.quote-field legend {
+  padding: 0;
+  margin-bottom: 6px;
+}
+
+fieldset.quote-field {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.quote-field legend,
+.quote-field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.quote-field input,
+.quote-field textarea {
+  background: var(--bg-primary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-family: var(--font-body);
+  transition: all 0.3s;
+  outline: none;
+}
+
+.quote-field input:focus,
+.quote-field textarea:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 10px rgba(255, 107, 43, 0.2), inset 0 0 5px rgba(255, 107, 43, 0.05);
+}
+
+.quote-field input::placeholder,
+.quote-field textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.quote-field textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* Checkboxes */
+.quote-checkboxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.quote-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--bg-primary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 13px;
+  color: var(--text-secondary);
+  user-select: none;
+}
+
+.quote-checkbox input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.quote-checkbox:focus-within {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.quote-trap {
+  position: absolute;
+  left: -9999px;
+}
+
+.quote-checkbox-box {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: var(--orange);
+  transition: all 0.3s;
+}
+
+.quote-checkbox.active {
+  border-color: var(--orange);
+  background: rgba(255, 107, 43, 0.1);
+  color: var(--text-primary);
+}
+
+.quote-checkbox.active .quote-checkbox-box {
+  border-color: var(--orange);
+  background: rgba(255, 107, 43, 0.2);
+  box-shadow: 0 0 6px rgba(255, 107, 43, 0.3);
+}
+
+/* Submit */
+.quote-submit {
+  width: 100%;
+  margin-top: 8px;
+  padding: 16px;
+  font-size: 16px;
+}
+
+.quote-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Error */
+.quote-error {
+  background: rgba(230, 57, 70, 0.1);
+  border: 1px solid rgba(230, 57, 70, 0.3);
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+.quote-error p {
+  color: #e63946;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* Success */
+.quote-success {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.quote-success-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(255, 107, 43, 0.15);
+  border: 2px solid var(--orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: var(--orange);
+  margin: 0 auto 20px;
+  box-shadow: 0 0 20px rgba(255, 107, 43, 0.3);
+}
+
+.quote-success h2 {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  margin: 0 0 16px;
+  color: var(--text-primary);
+}
+
+.quote-ref {
+  background: var(--bg-primary);
+  border: 1px solid rgba(255, 107, 43, 0.3);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.quote-ref-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+
+.quote-ref-number {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--orange);
+  text-shadow: 0 0 10px rgba(255, 107, 43, 0.4);
+}
+
+.quote-success p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0 0 12px;
+}
+
+.quote-success-note {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+@media (max-width: 580px) {
+  .quote-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quote-modal {
+    padding: 24px 20px;
+  }
+}

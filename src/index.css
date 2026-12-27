@@ -1,0 +1,145 @@
+:root {
+  /* Arc Edge Color Palette - CRANKED UP */
+  --orange: #ff6b2b;
+  --orange-light: #ff8f5c;
+  --orange-hot: #ff4500;
+  --red: #e63946;
+  --purple: #7b2ff7;
+  --purple-dark: #5a1fb8;
+  --magenta: #c026d3;
+  --cyan: #00e5ff;
+  --blue-neon: #4d7cff;
+  --yellow-neon: #ffd600;
+  --gradient-main: linear-gradient(135deg, #ff6b2b, #e63946, #c026d3, #7b2ff7);
+  --gradient-glow: linear-gradient(135deg, #ff6b2b, #7b2ff7);
+  --gradient-text: linear-gradient(90deg, #ff6b2b, #e63946, #7b2ff7);
+  --gradient-neon: linear-gradient(90deg, #ff6b2b, #ff4500, #c026d3, #7b2ff7, #00e5ff);
+  
+  /* Dark theme */
+  --bg-primary: #050508;
+  --bg-secondary: #0a0a12;
+  --bg-card: #0f0f1a;
+  --bg-card-hover: #181830;
+  --border-glow: rgba(255, 107, 43, 0.4);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  
+  /* Text */
+  --text-primary: #ffffff;
+  --text-secondary: #b0b0c8;
+  --text-muted: #9090a8;
+  
+  /* Typography */
+  --font-heading: 'Orbitron', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  
+  /* Spacing */
+  --section-padding: 80px 24px;
+  --container-max: 1200px;
+  
+  /* Neon Glows */
+  --glow-orange: 0 0 10px rgba(255, 107, 43, 0.6), 0 0 40px rgba(255, 107, 43, 0.3), 0 0 80px rgba(255, 107, 43, 0.1);
+  --glow-purple: 0 0 10px rgba(123, 47, 247, 0.6), 0 0 40px rgba(123, 47, 247, 0.3), 0 0 80px rgba(123, 47, 247, 0.1);
+  --glow-cyan: 0 0 10px rgba(0, 229, 255, 0.6), 0 0 40px rgba(0, 229, 255, 0.3), 0 0 80px rgba(0, 229, 255, 0.1);
+  --glow-magenta: 0 0 10px rgba(192, 38, 211, 0.6), 0 0 40px rgba(192, 38, 211, 0.3), 0 0 80px rgba(192, 38, 211, 0.1);
+
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  background: var(--bg-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-primary);
+  overflow-x: hidden;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+  letter-spacing: 0.5px;
+}
+
+a {
+  color: var(--orange);
+  transition: color 0.3s, text-shadow 0.3s;
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--orange-light);
+  text-shadow: 0 0 8px rgba(255, 107, 43, 0.7), 0 0 20px rgba(255, 107, 43, 0.4);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--orange), var(--purple));
+  border-radius: 4px;
+  box-shadow: 0 0 6px rgba(255, 107, 43, 0.5);
+}
+
+::selection {
+  background: rgba(255, 107, 43, 0.4);
+  color: #fff;
+}
+
+/* Neon pulse animation */
+@keyframes neonPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes glowBreath {
+  0%, 100% { box-shadow: 0 0 5px rgba(255, 107, 43, 0.4), 0 0 20px rgba(255, 107, 43, 0.2), 0 0 40px rgba(123, 47, 247, 0.1); }
+  50% { box-shadow: 0 0 10px rgba(255, 107, 43, 0.6), 0 0 30px rgba(255, 107, 43, 0.3), 0 0 60px rgba(123, 47, 247, 0.2); }
+}
+
+@keyframes borderGlow {
+  0%, 100% { border-color: rgba(255, 107, 43, 0.5); }
+  33% { border-color: rgba(192, 38, 211, 0.5); }
+  66% { border-color: rgba(123, 47, 247, 0.5); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

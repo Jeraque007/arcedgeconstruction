@@ -1,0 +1,32 @@
+.review-list {
+  margin-bottom: 40px;
+}
+
+.review-list h3 {
+  margin: 0 0 20px;
+}
+
+.review-card {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.review-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.review-stars {
+  color: #f59e0b;
+  font-size: 16px;
+}
+
+.review-card p {
+  margin: 0;
+  color: var(--text);
+  font-size: 14px;
+}
