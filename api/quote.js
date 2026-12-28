@@ -3,6 +3,7 @@ import nodemailer from 'nodemailer';
 import { createClient } from '@supabase/supabase-js';
 
 const QUOTE_INBOX = 'quote@arcedgeconstruction.co.za';
+const EMAIL_LOGO = 'https://www.arcedgeconstruction.co.za/images/email-logo.png';
 const PHONE_DISPLAY = '082 966 0061';
 const SEND_FAILED = 'We could not send your request. Please call or WhatsApp us on ' + PHONE_DISPLAY + '.';
 
@@ -259,14 +260,21 @@ export default async function handler(req, res) {
   return res.status(200).json({ success: true, quoteNumber, confirmationSent });
 }
 
-// Table layout and inline styles keep these readable in Outlook.
+const LOGO_LINE = ['#ffb000', '#ff6b00', '#f0123c', '#d4007f', '#7a12b0'];
+
+// Table layout and inline styles keep these readable in Outlook. The logo is a
+// PNG on a solid background because Outlook cannot show WebP.
 function emailLayout(headerHtml, bodyHtml, footerHtml) {
-  return '<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;padding:0;background-color:#f4f4f4;font-family:Segoe UI,Arial,sans-serif">'
-    + '<table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f4f4;padding:20px"><tr><td align="center">'
-    + '<table width="600" cellpadding="0" cellspacing="0" style="background-color:#ffffff;border-radius:8px;border:1px solid #e0e0e0">'
-    + '<tr><td style="background-color:#ff6b2b;padding:24px;text-align:center;border-radius:8px 8px 0 0">' + headerHtml + '</td></tr>'
+  return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head><body style="margin:0;padding:0;background-color:#f1ead9;font-family:Segoe UI,Arial,sans-serif">'
+    + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f1ead9;padding:20px"><tr><td align="center">'
+    + '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background-color:#ffffff;border:1px solid #cbbd98">'
+    + '<tr><td style="background-color:#faf6ec;padding:20px;text-align:center"><img src="' + EMAIL_LOGO + '" width="200" height="130" alt="Arc Edge Construction" style="display:inline-block;border:0;color:#2e3020;font-size:20px;font-weight:bold"></td></tr>'
+    + '<tr><td style="padding:0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>'
+    + LOGO_LINE.map((color) => '<td width="20%" height="4" style="height:4px;line-height:4px;font-size:0;background-color:' + color + '">&nbsp;</td>').join('')
+    + '</tr></table></td></tr>'
+    + '<tr><td style="background-color:#4a5230;padding:24px;text-align:center">' + headerHtml + '</td></tr>'
     + '<tr><td style="padding:24px">' + bodyHtml + '</td></tr>'
-    + '<tr><td style="padding:16px 24px;border-top:1px solid #e0e0e0;text-align:center">' + footerHtml + '</td></tr>'
+    + '<tr><td style="padding:16px 24px;background-color:#faf6ec;border-top:1px solid #cbbd98;text-align:center">' + footerHtml + '</td></tr>'
     + '</table></td></tr></table></body></html>';
 }
 
@@ -287,22 +295,22 @@ function internalEmail(quote, quoteNumber) {
   return emailLayout(
     '<h1 style="margin:0;color:#ffffff;font-size:22px">New Quote Request</h1><p style="margin:8px 0 0;color:#ffffff;font-size:14px">' + quoteNumber + ' | ' + date + '</p>',
     '<table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">' + rows.map(([label, value]) => makeRow(label, value)).join('') + '</table>',
-    '<p style="margin:0;color:#999;font-size:12px">ArcEdge Construction Quote System</p>',
+    '<p style="margin:0;color:#5d5a42;font-size:12px">ArcEdge Construction Quote System</p>',
   );
 }
 
 function customerEmail(quote, quoteNumber) {
   return emailLayout(
     '<h1 style="margin:0;color:#ffffff;font-size:22px">Thank You, ' + escapeHtml(quote.name) + '!</h1><p style="margin:8px 0 0;color:#ffffff;font-size:14px">Your quote request has been received.</p>',
-    '<table width="100%" cellpadding="0" cellspacing="0"><tr><td style="background-color:#f8f8f8;border:1px solid #e0e0e0;border-radius:6px;padding:16px;text-align:center"><p style="margin:0 0 4px;color:#888;font-size:12px;text-transform:uppercase;letter-spacing:1px">Quote Reference</p><p style="margin:0;color:#ff6b2b;font-size:24px;font-weight:bold">' + quoteNumber + '</p></td></tr></table>'
-    + '<p style="color:#333;font-size:14px;line-height:1.8;margin:20px 0">Thank you for contacting ArcEdge Construction. We will get back to you within <strong style="color:#ff6b2b">8 business hours</strong>.</p>'
-    + '<p style="color:#333;font-size:14px;line-height:1.8;margin:0 0 16px"><strong>What happens next:</strong></p>'
-    + '<ul style="color:#333;font-size:14px;line-height:2;padding-left:20px;margin:0 0 16px"><li>Our team will review your requirements</li><li>A detailed quotation will be prepared</li><li>We will contact you within 8 business hours</li></ul>'
-    + '<p style="margin:16px 0;padding:12px;background-color:#fff3ed;border-left:3px solid #ff6b2b;font-size:13px;color:#666"><strong>Please note:</strong> During peak periods, response times may be slightly longer. Rest assured, every request is attended to.</p>',
-    '<p style="margin:0 0 8px;color:#888;font-size:13px">Need urgent assistance?</p><p style="margin:0"><a href="tel:+27829660061" style="color:#ff6b2b;font-weight:600;text-decoration:none">' + PHONE_DISPLAY + '</a> | <a href="https://wa.me/27829660061" style="color:#25d366;font-weight:600;text-decoration:none">WhatsApp</a></p><p style="margin:12px 0 0;color:#aaa;font-size:11px">ArcEdge Construction | Benoni, Gauteng | www.arcedgeconstruction.co.za</p>',
+    '<table width="100%" cellpadding="0" cellspacing="0"><tr><td style="background-color:#faf6ec;border:1px solid #cbbd98;border-radius:4px;padding:16px;text-align:center"><p style="margin:0 0 4px;color:#5d5a42;font-size:12px;text-transform:uppercase;letter-spacing:1px">Quote Reference</p><p style="margin:0;color:#b5390a;font-size:24px;font-weight:bold">' + quoteNumber + '</p></td></tr></table>'
+    + '<p style="color:#2e3020;font-size:14px;line-height:1.8;margin:20px 0">Thank you for contacting ArcEdge Construction. We will get back to you within <strong style="color:#b5390a">8 business hours</strong>.</p>'
+    + '<p style="color:#2e3020;font-size:14px;line-height:1.8;margin:0 0 16px"><strong>What happens next:</strong></p>'
+    + '<ul style="color:#2e3020;font-size:14px;line-height:2;padding-left:20px;margin:0 0 16px"><li>Our team will review your requirements</li><li>A detailed quotation will be prepared</li><li>We will contact you within 8 business hours</li></ul>'
+    + '<p style="margin:16px 0;padding:12px;background-color:#f1ead9;border-left:3px solid #b5390a;font-size:13px;color:#45432f"><strong>Please note:</strong> During peak periods, response times may be slightly longer. Rest assured, every request is attended to.</p>',
+    '<p style="margin:0 0 8px;color:#5d5a42;font-size:13px">Need urgent assistance?</p><p style="margin:0"><a href="tel:+27829660061" style="color:#b5390a;font-weight:600;text-decoration:none">' + PHONE_DISPLAY + '</a> | <a href="https://wa.me/27829660061" style="color:#126b38;font-weight:600;text-decoration:none">WhatsApp</a></p><p style="margin:12px 0 0;color:#5d5a42;font-size:12px">ArcEdge Construction | Benoni, Gauteng | www.arcedgeconstruction.co.za</p>',
   );
 }
 
 function makeRow(label, value) {
-  return '<tr><td style="padding:10px 12px;border-bottom:1px solid #f0f0f0;color:#888;font-size:12px;text-transform:uppercase;letter-spacing:0.5px;width:160px;vertical-align:top">' + label + '</td><td style="padding:10px 12px;border-bottom:1px solid #f0f0f0;color:#222;font-size:14px">' + escapeHtml(value).replace(/\r?\n/g, '<br>') + '</td></tr>';
+  return '<tr><td style="padding:10px 12px;border-bottom:1px solid #e6dcc2;color:#5d5a42;font-size:12px;text-transform:uppercase;letter-spacing:0.5px;width:160px;vertical-align:top">' + label + '</td><td style="padding:10px 12px;border-bottom:1px solid #e6dcc2;color:#2e3020;font-size:14px">' + escapeHtml(value).replace(/\r?\n/g, '<br>') + '</td></tr>';
 }
