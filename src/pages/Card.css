@@ -16,13 +16,9 @@
 }
 
 .card-image-wrap {
-  border-radius: 16px;
+  border-radius: var(--radius);
   overflow: hidden;
-  border: 2px solid rgba(255, 107, 43, 0.4);
-  box-shadow:
-    0 0 15px rgba(255, 107, 43, 0.3),
-    0 0 40px rgba(123, 47, 247, 0.15),
-    0 20px 50px rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--border-subtle);
 }
 
 .card-image {
@@ -39,11 +35,10 @@
 
 .card-actions h2 {
   font-family: var(--font-heading);
-  font-size: 16px;
+  font-size: 26px;
   text-align: center;
   margin: 0 0 8px;
   color: var(--text-primary);
-  letter-spacing: 0.5px;
 }
 
 .card-action-btn {
@@ -51,9 +46,9 @@
   align-items: center;
   gap: 14px;
   padding: 14px 18px;
-  border-radius: 12px;
+  border-radius: var(--radius);
   background: var(--bg-card);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-subtle);
   text-decoration: none;
   color: var(--text-primary);
   transition: all 0.3s;
@@ -64,15 +59,13 @@
 }
 
 .card-action-btn:hover {
-  transform: translateY(-2px);
-  border-color: rgba(255, 107, 43, 0.4);
-  box-shadow: 0 0 15px rgba(255, 107, 43, 0.2);
+  border-color: var(--orange);
 }
 
 .card-btn-icon {
   width: 40px;
   height: 40px;
-  border-radius: 10px;
+  border-radius: var(--radius);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -87,36 +80,29 @@
 }
 
 .card-btn-text strong {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
 }
 
 .card-btn-text small {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text-muted);
 }
 
 /* Button colors */
-.card-btn-call .card-btn-icon { background: rgba(255, 107, 43, 0.15); color: var(--orange); }
-.card-btn-call:hover { border-color: rgba(255, 107, 43, 0.5); }
+.card-btn-call .card-btn-icon { background: #f6dfc9; color: var(--orange); }
 
-.card-btn-whatsapp .card-btn-icon { background: rgba(37, 211, 102, 0.15); color: #25d366; }
-.card-btn-whatsapp:hover { border-color: rgba(37, 211, 102, 0.5); box-shadow: 0 0 15px rgba(37, 211, 102, 0.2); }
+.card-btn-whatsapp .card-btn-icon { background: #dcefdc; color: #126b38; }
 
-.card-btn-email .card-btn-icon { background: rgba(123, 47, 247, 0.15); color: var(--purple); }
-.card-btn-email:hover { border-color: rgba(123, 47, 247, 0.5); box-shadow: 0 0 15px rgba(123, 47, 247, 0.2); }
+.card-btn-email .card-btn-icon { background: #f6dfc9; color: var(--orange); }
 
-.card-btn-web .card-btn-icon { background: rgba(255, 107, 43, 0.15); color: var(--orange-light); }
-.card-btn-web:hover { border-color: rgba(255, 107, 43, 0.5); }
+.card-btn-web .card-btn-icon { background: #f6dfc9; color: var(--orange); }
 
-.card-btn-facebook .card-btn-icon { background: rgba(66, 103, 178, 0.15); color: #4267B2; }
-.card-btn-facebook:hover { border-color: rgba(66, 103, 178, 0.5); box-shadow: 0 0 15px rgba(66, 103, 178, 0.2); }
+.card-btn-facebook .card-btn-icon { background: #dde5f3; color: #2f4f92; }
 
-.card-btn-google .card-btn-icon { background: rgba(234, 67, 53, 0.15); color: #EA4335; }
-.card-btn-google:hover { border-color: rgba(234, 67, 53, 0.5); box-shadow: 0 0 15px rgba(234, 67, 53, 0.2); }
+.card-btn-google .card-btn-icon { background: #fae0dc; color: #b3261e; }
 
-.card-btn-save .card-btn-icon { background: rgba(0, 229, 255, 0.15); color: #00e5ff; }
-.card-btn-save:hover { border-color: rgba(0, 229, 255, 0.5); box-shadow: 0 0 15px rgba(0, 229, 255, 0.2); }
+.card-btn-save .card-btn-icon { background: #f6dfc9; color: var(--orange); }
 
 .card-footer {
   text-align: center;

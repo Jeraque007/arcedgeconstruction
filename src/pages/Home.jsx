@@ -3,17 +3,11 @@ import SEO from '../components/SEO'
 import { pageMeta } from '../pageMeta'
 import NfcCard from '../components/NfcCard'
 import QuoteForm from '../components/QuoteForm'
+import { services } from '../services'
 import { Link } from 'react-router-dom'
 import './Home.css'
 
-const serviceHighlights = [
-  { icon: '\u26EA', title: 'Roofing', desc: 'Repairs, waterproofing, painting, insulation & full replacements' },
-  { icon: '\u2600', title: 'Solar', desc: 'Panel installation, inverters, battery backup & hybrid systems' },
-  { icon: '\uD83D\uDCA7', title: 'Plumbing', desc: 'Burst pipes, geysers, bathroom renovations & drain cleaning' },
-  { icon: '\u26A1', title: 'Electrical', desc: 'COC certificates, DB boards, wiring & generator switches' },
-  { icon: '\uD83C\uDFA8', title: 'Painting', desc: 'Interior, exterior, commercial & waterproof coatings' },
-  { icon: '\uD83D\uDEE0', title: 'Maintenance', desc: 'Property, office, school & shopping centre maintenance' },
-]
+const homeServices = services.filter((service) => service.home)
 
 export default function Home() {
   const [showCard, setShowCard] = useState(false)
@@ -24,10 +18,9 @@ export default function Home() {
       <SEO {...pageMeta.home} />
 
       <section className="hero">
-        <div className="hero-bg-glow"></div>
         <div className="hero-content">
-          <div className="hero-badge">Benoni &amp; Gauteng Service Area</div>
-          <h1 className="hero-title-single">Your Vision.<br/>Our Edge.</h1>
+          <p className="hero-area">Benoni &amp; Gauteng Service Area</p>
+          <h1>Your Vision.<br/>Our Edge.</h1>
           <p className="hero-subtitle">
             Arc Edge Construction delivers expert roofing, solar, plumbing, electrical,
             painting, and full property maintenance services across Benoni and Gauteng.
@@ -43,7 +36,7 @@ export default function Home() {
             <a href="https://wa.me/27829660061" target="_blank" rel="noopener noreferrer" className="btn btn-outline">
               Schedule a Call
             </a>
-            <button className="btn btn-digital-card" onClick={() => setShowCard(true)}>
+            <button className="btn btn-outline" onClick={() => setShowCard(true)}>
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M6 8.32a7.43 7.43 0 0 1 0 7.36" />
                 <path d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58" />
@@ -68,6 +61,14 @@ export default function Home() {
             </div>
           </div>
         </div>
+        <img
+          src="/images/hero-lapa.webp"
+          width="1280"
+          height="1280"
+          fetchPriority="high"
+          alt="Thatched lapa with stone-clad walls and wide entrance steps"
+          className="hero-photo"
+        />
       </section>
 
       <section className="about-section">
@@ -115,11 +116,14 @@ export default function Home() {
             <p>Comprehensive construction and maintenance solutions</p>
           </div>
           <div className="services-grid">
-            {serviceHighlights.map((service, i) => (
-              <Link to="/services" key={i} className="service-highlight-card glow-card">
-                <span className="service-icon">{service.icon}</span>
-                <h3>{service.title}</h3>
-                <p>{service.desc}</p>
+            {homeServices.map(({ id, name, Icon, summary, expect }) => (
+              <Link key={id} to={'/services#' + id} className="service-highlight-card">
+                <span className="service-title">
+                  <span className="service-icon"><Icon size={26} strokeWidth={2} aria-hidden="true" /></span>
+                  <h3>{name}</h3>
+                </span>
+                <p>{summary}</p>
+                <p className="service-expect"><strong>What to expect:</strong> {expect}</p>
               </Link>
             ))}
           </div>
@@ -129,15 +133,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="cta-section">
-        <div className="cta-glow"></div>
-        <div className="cta-content">
+      <section className="camo-band">
+        <div className="camo-panel">
           <h2>Ready to Start Your Project?</h2>
           <p>Get in touch for a free quote. We service Benoni, East Rand, and the greater Gauteng area.</p>
-          <div className="cta-actions">
+          <div className="camo-actions">
             <button className="btn btn-primary" onClick={() => setShowQuote(true)}>Send an Inquiry</button>
             <a href="https://wa.me/27829660061" target="_blank" rel="noopener noreferrer" className="btn btn-outline">Schedule a Call</a>
-            <button className="btn btn-digital-card" onClick={() => setShowCard(true)}>
+            <button className="btn btn-outline" onClick={() => setShowCard(true)}>
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M6 8.32a7.43 7.43 0 0 1 0 7.36" />
                 <path d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58" />

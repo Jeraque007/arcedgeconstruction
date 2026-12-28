@@ -11,7 +11,7 @@ export default function Navbar() {
     <nav className="navbar">
       <div className="navbar-container">
         <Link to="/" className="navbar-logo">
-          <img src="/images/logo.webp" width="480" height="311" alt="Arc Edge Construction" />
+          <img src="/images/logo-light.webp" width="480" height="311" alt="Arc Edge Construction" />
           <span className="navbar-logo-text">
             <span className="arc">ARC</span><span className="edge">EDGE</span>
           </span>

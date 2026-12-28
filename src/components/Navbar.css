@@ -1,22 +1,17 @@
 .navbar {
-  border-bottom: 1px solid rgba(255, 107, 43, 0.15);
-  padding: 12px 0;
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), 0 0 30px rgba(255, 107, 43, 0.05);
+  padding: 10px 0 14px;
+  background: var(--cream);
 }
 
-/* On a pseudo-element because a filter on .navbar itself would make the
-   fixed mobile menu size against the bar instead of the screen. */
-.navbar::before {
+.navbar::after {
   content: '';
   position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: rgba(5, 5, 8, 0.92);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
+  inset: auto 0 0;
+  height: 4px;
+  background: var(--logo-line);
 }
 
 .navbar-container {
@@ -31,19 +26,11 @@
 .navbar-logo {
   display: flex;
   align-items: center;
-  gap: 0;
-  text-decoration: none;
 }
 
 .navbar-logo img {
   height: 80px;
   width: auto;
-  filter: drop-shadow(0 0 12px rgba(255, 107, 43, 0.5)) drop-shadow(0 0 24px rgba(123, 47, 247, 0.3));
-  transition: filter 0.3s;
-}
-
-.navbar-logo:hover img {
-  filter: drop-shadow(0 0 16px rgba(255, 107, 43, 0.7)) drop-shadow(0 0 32px rgba(123, 47, 247, 0.4));
 }
 
 .navbar-logo-text {
@@ -59,11 +46,9 @@
 }
 
 .navbar-links a {
-  text-decoration: none;
-  color: var(--text-secondary);
-  font-weight: 500;
-  font-size: 15px;
-  transition: all 0.3s;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 16px;
   position: relative;
   padding: 4px 0;
 }
@@ -75,14 +60,12 @@
   left: 0;
   width: 0;
   height: 2px;
-  background: var(--gradient-main);
-  transition: width 0.3s ease;
-  box-shadow: 0 0 6px rgba(255, 107, 43, 0.5);
+  background: var(--orange);
+  transition: width 0.2s ease;
 }
 
 .navbar-links a:hover {
-  color: var(--text-primary);
-  text-shadow: 0 0 10px rgba(255, 107, 43, 0.4);
+  color: var(--orange);
 }
 
 .navbar-links a:hover::after {
@@ -96,25 +79,21 @@
 }
 
 .navbar-phone {
-  color: var(--orange);
+  color: var(--text-primary);
   font-weight: 600;
-  font-size: 14px;
-  text-decoration: none;
+  font-size: 15px;
   display: flex;
   align-items: center;
   gap: 6px;
-  text-shadow: 0 0 8px rgba(255, 107, 43, 0.4);
   padding: 8px 16px;
-  border-radius: 100px;
-  border: 1px solid rgba(255, 107, 43, 0.3);
-  background: rgba(255, 107, 43, 0.05);
-  transition: all 0.3s;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-control);
+  transition: background-color 0.2s, color 0.2s;
 }
 
 .navbar-phone:hover {
-  background: rgba(255, 107, 43, 0.1);
-  box-shadow: 0 0 15px rgba(255, 107, 43, 0.3);
-  text-shadow: 0 0 12px rgba(255, 107, 43, 0.6);
+  background: var(--olive);
+  color: #fff;
 }
 
 /* Mobile menu */
@@ -123,7 +102,7 @@
   background: none;
   border: none;
   cursor: pointer;
-  padding: 8px;
+  padding: 10px;
 }
 
 .navbar-toggle span {
@@ -132,8 +111,6 @@
   height: 2px;
   background: var(--text-primary);
   margin: 6px 0;
-  transition: all 0.3s;
-  box-shadow: 0 0 4px rgba(255, 107, 43, 0.3);
 }
 
 @media (max-width: 768px) {
@@ -147,11 +124,11 @@
 
   .navbar-links {
     position: fixed;
-    top: 85px;
+    top: 84px;
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(5, 5, 8, 0.98);
+    background: var(--cream);
     flex-direction: column;
     align-items: center;
     justify-content: center;
@@ -167,7 +144,7 @@
   }
 
   .navbar-links a {
-    font-size: 20px;
+    font-size: 22px;
   }
 
   .navbar-cta {

@@ -2,9 +2,7 @@
 .nfc-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.9);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(30, 32, 20, 0.88);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -34,7 +32,7 @@
   right: 0;
   background: none;
   border: none;
-  color: var(--text-secondary);
+  color: #fff;
   font-size: 32px;
   cursor: pointer;
   z-index: 10;
@@ -43,8 +41,7 @@
 }
 
 .nfc-close:hover {
-  color: var(--orange);
-  text-shadow: 0 0 10px rgba(255, 107, 43, 0.5);
+  color: var(--orange-on-olive);
 }
 
 /* Card Flip Container - HORIZONTAL */
@@ -69,7 +66,7 @@
   inset: 0;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  border-radius: 16px;
+  border-radius: var(--radius);
   transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
   overflow: hidden;
 }
@@ -77,11 +74,7 @@
 /* Front Face - Card Image */
 .nfc-card-front {
   transform: rotateY(0deg);
-  box-shadow:
-    0 0 15px rgba(255, 107, 43, 0.3),
-    0 0 40px rgba(123, 47, 247, 0.15),
-    0 20px 50px rgba(0, 0, 0, 0.5);
-  border: 2px solid rgba(255, 107, 43, 0.3);
+  border: 2px solid var(--khaki);
 }
 
 .nfc-card-image {
@@ -94,12 +87,8 @@
 
 /* Back Face - Action Buttons */
 .nfc-card-back {
-  background: linear-gradient(145deg, #0f0f1a 0%, #1a1a2e 50%, #0f0f1a 100%);
-  border: 2px solid rgba(123, 47, 247, 0.4);
-  box-shadow:
-    0 0 15px rgba(123, 47, 247, 0.3),
-    0 0 40px rgba(255, 107, 43, 0.1),
-    0 20px 50px rgba(0, 0, 0, 0.5);
+  background: var(--cream);
+  border: 2px solid var(--khaki);
   transform: rotateY(-180deg);
   display: flex;
   align-items: center;
@@ -114,11 +103,9 @@
 
 .nfc-back-content h3 {
   font-family: var(--font-heading);
-  font-size: 16px;
-  margin: 0 0 20px;
+  font-size: 26px;
+  margin: 0 0 16px;
   color: var(--text-primary);
-  letter-spacing: 1px;
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
 }
 
 /* Action Grid */
@@ -134,24 +121,21 @@
   align-items: center;
   gap: 8px;
   padding: 16px 8px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius);
+  background: #fff;
+  border: 1px solid var(--border-subtle);
   cursor: pointer;
   transition: all 0.3s ease;
   text-decoration: none;
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   font-family: var(--font-body);
-  letter-spacing: 0.3px;
 }
 
 .nfc-action-tile:hover {
-  background: rgba(255, 107, 43, 0.1);
-  border-color: rgba(255, 107, 43, 0.4);
-  box-shadow: 0 0 15px rgba(255, 107, 43, 0.2);
-  transform: translateY(-2px);
+  background: var(--sand);
+  border-color: var(--orange);
   color: var(--text-primary);
 }
 
@@ -160,8 +144,7 @@
   height: 36px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid rgba(255, 107, 43, 0.3);
-  box-shadow: 0 0 8px rgba(255, 107, 43, 0.2);
+  border: 2px solid var(--khaki);
   background: #fff;
 }
 
@@ -171,22 +154,19 @@
   align-items: center;
   gap: 8px;
   padding: 10px 20px;
-  background: rgba(255, 107, 43, 0.1);
-  border: 1px solid rgba(255, 107, 43, 0.4);
-  border-radius: 100px;
-  color: var(--orange);
-  font-size: 13px;
+  background: var(--orange);
+  border: 0;
+  border-radius: var(--radius);
+  color: #fff;
+  font-size: 15px;
   font-weight: 600;
   font-family: var(--font-body);
   cursor: pointer;
   transition: all 0.3s;
-  box-shadow: 0 0 10px rgba(255, 107, 43, 0.15);
 }
 
 .nfc-flip-trigger:hover {
-  background: rgba(255, 107, 43, 0.2);
-  box-shadow: 0 0 20px rgba(255, 107, 43, 0.3), 0 0 40px rgba(255, 107, 43, 0.1);
-  transform: scale(1.05);
+  background: var(--orange-dark);
 }
 
 .nfc-flip-trigger svg {

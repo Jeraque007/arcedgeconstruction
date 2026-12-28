@@ -63,7 +63,6 @@ export default function Terms() {
       <SEO {...pageMeta.terms} />
 
       <section className="terms-hero">
-        <div className="terms-hero-glow"></div>
         <div className="terms-hero-content">
           <h1>Terms &amp; Conditions</h1>
           <p>Construction terms and conditions in accordance with South African standards and regulations.</p>
@@ -72,7 +71,7 @@ export default function Terms() {
 
       <section className="terms-content-section">
         <div className="terms-container">
-          <div className="terms-intro glow-card">
+          <div className="terms-intro panel">
             <p>
               These terms and conditions apply to all quotations, agreements, and work undertaken by
               Arc Edge Construction (Pty) Ltd. By engaging our services, you agree to be bound by these terms.
@@ -87,7 +86,7 @@ export default function Terms() {
             </div>
           ))}
 
-          <div className="terms-contact glow-card">
+          <div className="terms-contact panel">
             <h3>Questions About Our Terms?</h3>
             <p>Contact us if you need clarification on any of our terms and conditions.</p>
             <div className="terms-contact-details">

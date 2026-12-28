@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="footer-container">
         <div className="footer-grid">
           <div className="footer-brand">
-            <img src="/images/logo.webp" width="480" height="311" loading="lazy" alt="Arc Edge Construction" />
+            <img src="/images/logo-light.webp" width="480" height="311" loading="lazy" alt="Arc Edge Construction" />
             <p>
               Professional construction, roofing, solar, and maintenance services 
               in Benoni and across Gauteng. Quality workmanship guaranteed.
