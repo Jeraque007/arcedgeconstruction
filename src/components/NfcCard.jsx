@@ -21,7 +21,7 @@ export default function NfcCard({ onClose }) {
         <div className={'nfc-card-wrapper' + (flipped ? ' flipped' : '')}>
           {/* Front - Business Card Image */}
           <div className="nfc-card-face nfc-card-front" inert={flipped}>
-            <img src="/images/card.webp" alt="ArcEdge Construction Business Card" className="nfc-card-image" />
+            <img src="/images/business-card.webp" width="1400" height="800" alt="Arc Edge Construction business card: Pieter, 082 966 0061, quote@arcedgeconstruction.co.za, covering Benoni and Gauteng area" className="nfc-card-image" />
           </div>
 
           {/* Back - Action Buttons with CardEmoticon icons */}

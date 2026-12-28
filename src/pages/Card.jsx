@@ -14,7 +14,7 @@ export default function Card() {
 
       <div className="card-container">
         <div className="card-image-wrap">
-          <img src="/images/card.webp" width="1536" height="508" alt="ArcEdge Construction business card: Pieter, 082 966 0061, quote@arcedgeconstruction.co.za" className="card-image" />
+          <img src="/images/business-card.webp" width="1400" height="800" alt="Arc Edge Construction business card: Pieter, 082 966 0061, quote@arcedgeconstruction.co.za, covering Benoni and Gauteng area" className="card-image" />
         </div>
 
         <div className="card-actions">
